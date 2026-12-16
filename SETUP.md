@@ -1,34 +1,36 @@
 # Agency Studio setup
 
-This repository is the **source of truth for the shows**: age-specific briefs, worker responsibilities, scripts, storyboards, character references, and approved small source files. It does not contain the SwarmClaw server, live credentials, model weights, or rendered episodes. **This repository is currently public**: keep unreleased scripts, original character art, child footage, and private production notes outside it until you decide whether to make it private. A future public version can contain approved, shareable material. See the [AgencyHQ machine-by-machine setup guide](https://github.com/TheTacoBytes/agencyHQ/blob/main/SETUP.md) for installation order, private connectivity, provider authentication, and acceptance tests.
+This public repository describes the shows, worker contracts, and approved shareable source files. **Keep unreleased scripts, original characters, private notes, child footage, credentials, model weights, and large scenes/renders outside this public repo** until you decide its visibility. The [AgencyHQ setup guide](https://github.com/TheTacoBytes/agencyHQ/blob/main/SETUP.md) is the canonical machine-by-machine bring-up plan.
 
-## Where to clone
+## Pilot machine map
 
-| Machine | Path | Why |
+| Machine | Clone | Production role |
 | --- | --- | --- |
-| Mac Mini M4 | `~/Projects/agency-studio` | Coordinator reads the worker contract and episode brief; also clone `~/Projects/agencyHQ` here. |
-| Ubuntu RTX 5090 | `~/Projects/agency-studio` | Render worker reads approved source manifests and can track editable workflow files. |
-| MacBook Pro | `~/Projects/agency-studio` | Creator edits scripts, storyboards, character references, and review notes. |
-| iPhone | No clone | Review AgencyHQ dashboard over a private connection. |
+| Ubuntu RTX 5090 desktop | `~/Projects/agency-studio` **and** `~/Projects/agencyHQ` | One SwarmClaw instance, local models, Blender, optional MCP for Blender, and local renders |
+| MacBook Pro | `~/Projects/agency-studio` | Review, edit, audio, and light previews; no second SwarmClaw required |
+| iPhone | None | Browser to desktop dashboard on trusted LAN or private VPN |
+| Mac Mini M4 | None for pilot | Optional later control-plane host if the 5090 desktop cannot stay on or render load affects dashboard use |
 
-Example on each machine that needs this repo:
+On the desktop:
+
+```bash
+mkdir -p ~/Projects ~/AgencyStudioData/episodes ~/AgencyStudioData/renders ~/AgencyStudioData/previews
+git clone https://github.com/TheTacoBytes/agencyHQ.git ~/Projects/agencyHQ
+git clone https://github.com/TheTacoBytes/agency-studio.git ~/Projects/agency-studio
+```
+
+On the MacBook:
 
 ```bash
 mkdir -p ~/Projects ~/AgencyStudioData
 git clone https://github.com/TheTacoBytes/agency-studio.git ~/Projects/agency-studio
 ```
 
-If it already exists, use `git -C ~/Projects/agency-studio pull --ff-only` after saving or committing your local work. Avoid multiple people/machines editing the same episode file without Git branches and review.
+The private agencyHQ clone needs GitHub authentication. When a repo is already cloned, commit/stash local changes and then use `git -C ~/Projects/agency-studio pull --ff-only`; do not clone into an occupied directory.
 
-## Media lives outside Git
+## Media and scene files
 
-Create these directories on the machines that work on an episode:
-
-```bash
-mkdir -p ~/AgencyStudioData/episodes ~/AgencyStudioData/renders ~/AgencyStudioData/previews
-```
-
-Suggested job layout:
+Use a backed-up media directory on each production machine, outside Git. Suggested structure:
 
 ```text
 ~/AgencyStudioData/
@@ -39,19 +41,19 @@ Suggested job layout:
   previews/<episode-id>/
 ```
 
-Put versioned text briefs, scripts, approval records, storyboards, small reproducible project files, and sanitized job manifests in the repo. Put large audio/video, raw footage, generated frames, model checkpoints, and private footage in `~/AgencyStudioData` or a dedicated backed-up share. Those per-machine directories **are not automatically synchronized** just because the Git repo is cloned. Choose an SMB share or deliberate SSH/rsync transfer for the pilot and document the canonical copy of each asset before parallel production.
+The same path on two machines does **not** sync data. Choose a backed-up file share or a deliberate SSH/rsync transfer for the first pilot and identify which copy is authoritative. A sanitized manifest in Git may reference private asset IDs, scene versions, tool versions, and approval state without publishing the media itself.
 
-## Start with the documented roster
+## Creative and tool order
 
-Read [WORKERS.md](WORKERS.md) and the [editorial brief](README.md). Phase 1 includes Preschool and 5–8 treatments only. The proposed nine-agent roster has human checkpoints and a separate RTX 5090 render job. SwarmClaw does not import the worker registry automatically; the coordinator's real agent records must be configured and tested in AgencyHQ. Ages 9–12 remain deferred.
+1. Read the [editorial brief](README.md) and [worker registry](WORKERS.md). Only Preschool and ages 5–8 are active; 9–12 remains deferred.
+2. Pick a short story problem and approve two age-specific scripts.
+3. Make an art-direction test before deciding whether each show uses live footage, 2D Grease Pencil, stylized 3D, or a mix. See [ANIMATION.md](ANIMATION.md).
+4. For a 3D character pilot, use Blender/Rigify for controls, check skinning, UVs, and materials, and test a few poses. An AI agent may operate Blender through locally tested MCP for Blender; it does not bypass character/rig approval. The render job remains separate from that agent.
+5. Review a short animatic, render a sample clip on the RTX 5090, edit and review on the MacBook if useful, then record human approval of the full cut. No automatic upload.
+6. Use the [AgencyHQ guide](https://github.com/TheTacoBytes/agencyHQ/blob/main/SETUP.md) for SwarmClaw/Ollama installation, local MCP connection, iPhone dashboard, and evidence to collect.
 
-Before rendering the first pilot, agree on:
+Existing Agency Agents definitions are starting material for selected editorial roles. They do not automatically install into SwarmClaw. Record the actual model/tool versions after testing.
 
-- Episode ID and approved brief/script version.
-- Character/reference art and approved storyboard/animatic.
-- Media transfer path between MacBook and RTX desktop.
-- Whether the pilot uses footage, Blender, ComfyUI, or a combination.
-- The exact model/tool versions and licenses for the chosen workflow.
-- The human who accepts the preview, final cut, metadata, and upload.
+## Pilot handoff
 
-No channel upload, paid hosted media call, or full episode render is implied by cloning this repo.
+Before moving from script to animation, agree on episode ID, approved script version, character reference and asset rights, visual style, material/rig preview, and who accepts the animatic. Before rendering, approve the editable source scene, expected output path, and a short sample. The RTX desktop can host and render simultaneously, but schedule VRAM-heavy local inference and rendering so they do not compete for the same GPU.
