@@ -2,11 +2,14 @@
 
 This is the proposed worker catalog that AgencyHQ can use to route episode tasks. It is a design contract, not a claim that these agents or machines are deployed. Each worker has one main deliverable and a review gate. Do not start the deferred 9–12 series during phase 1.
 
-The first five reusable roles can be adapted from [Agency Agents](https://github.com/msitarzewski/agency-agents): Studio Producer, Visual Storyteller, Brand Guardian, Reality Checker, and Video Optimization Specialist. Inspect each source prompt before importing; the studio-specific roles below must be written for this show.
+## Phase 1 agent roster
+
+Build **five studio-specific agents**: Episode Coordinator, Preschool Story Writer, 5–8 Story Writer, STEM Learning Designer, and Child Audience Reviewer. Adapt **four roles** from [Agency Agents](https://github.com/msitarzewski/agency-agents): Studio Producer, Visual Storyteller, Brand Guardian, and Reality Checker. Inspect each source prompt before importing. The Video Optimization Specialist is adapted only when preparing the first upload; other production specialists below are possible later additions. Rendering itself is a machine job, not a conversational agent.
 
 | Worker | Input → deliverable | First model/runtime candidate | Execution host | Gate |
 | --- | --- | --- | --- | --- |
-| Studio Producer / coordinator | Creator brief → task assignments, status, handoffs | Eligible provider-backed orchestration agent; specific model to choose after integration test | Mac Mini control plane; inference may be hosted or on desktop | Human selects concept and approves each stage |
+| Episode Coordinator (create) | Creator brief → assignments by capability and audience, approval status, next handoff | Eligible provider-backed orchestration agent; choose model after integration test | Mac Mini control plane; inference may be hosted or on desktop | Human selects concept and approves each stage |
+| Studio Producer (adapt) | Approved episode scope → schedule, asset checklist, production status | Tested hosted or local model; task role, not autonomous SwarmClaw orchestrator | Mac Mini routes work | Human approves production plan |
 | Preschool Story Writer | Approved problem → age 2–4 outline and dialogue | Hosted Claude or OpenAI model for strongest writing, via supported authenticated route | Provider hosts inference; Mac Mini routes work | Human reads script aloud and approves |
 | 5–8 Story Writer | Approved problem → 5–8 outline and dialogue | Hosted Claude or OpenAI model; compare pilot drafts | Provider hosts inference; Mac Mini routes work | Human approves script |
 | STEM Learning Designer | Script + demonstration → learning goal, test plan, claims and caveats | Strong hosted reasoning model; independent source checking for factual claims | Provider hosts inference | Human verifies the real demonstration |
@@ -24,9 +27,13 @@ A worker's **model** is replaceable. Prompts, reference art, episode plans, and 
 
 ## Production handoff
 
-`creator brief → producer → age-specific writer → STEM check → child-audience review → human script approval → visual storyteller → human animatic approval → render worker → editor → reality check → human full-cut and upload approval`.
+`creator brief → Episode Coordinator → Studio Producer → age-specific writer → STEM check → child-audience review → human script approval → visual storyteller → human animatic approval → render worker → editor → reality check → human full-cut and upload approval`.
 
 Each handoff includes: episode ID, audience band, source version, input artifacts, output paths, model/tool version, cost or runtime, and approval state. A render worker receives an approved job manifest; it does not decide educational claims or rewrite the script.
+
+## Phase 1 versus later roles
+
+The first nine agent rows (Episode Coordinator through Brand Guardian, plus Reality Checker) form the phase 1 roster. Production Director, Voice / Sound Editor, and Video Editor are proposed later specializations; those tasks can initially be directed by the human creator and Studio Producer. Video Optimization Specialist joins at first upload preparation. The RTX 5090 Render Worker is an executable service or job queue, never an AI persona. No age 9–12 writer or reviewer is active in phase 1.
 
 ## What "hosted model" means here
 
