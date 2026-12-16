@@ -58,3 +58,7 @@ See [agencyHQ](https://github.com/TheTacoBytes/agencyHQ) for orchestration and a
 ## Worker assignments
 
 See [WORKERS.md](WORKERS.md) for the proposed agent roster, model candidates, host assignments, deliverables, and human review gates.
+
+## Setup
+
+See [SETUP.md](SETUP.md) for clone locations, machine responsibilities, installation order, and a first end-to-end test.
