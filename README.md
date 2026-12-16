@@ -54,3 +54,7 @@ See [agencyHQ](https://github.com/TheTacoBytes/agencyHQ) for orchestration and a
 - English, Spanish, or bilingual releases and how localization will be handled.
 - Host/characters, live action versus animation, intended episode length, and publishing cadence.
 - How to test the pilot with children and caregivers before expanding production.
+
+## Worker assignments
+
+See [WORKERS.md](WORKERS.md) for the proposed agent roster, model candidates, host assignments, deliverables, and human review gates.
