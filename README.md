@@ -40,13 +40,13 @@ This is a candidate brief, not an approved episode. Before filming or rendering,
 2. Story Writer drafts an age-specific outline and script.
 3. STEM Learning Designer checks the experiment and the reasoning.
 4. Child Audience Reviewer checks clarity, pacing, and age fit.
-5. Visual Storyteller and Production Director prepare storyboard, character references, and animatic.
+5. Visual Storyteller and the human creator prepare storyboard, character references, and animatic. If using animated characters, test a Blender rig/UV/material/motion preview with the conditional specialist.
 6. Human creator approves or revises the story and visual direction.
-7. Production makes footage, animation, voice, sound, and edit.
+7. Production makes footage, approved Blender animation on the RTX 5090, voice, sound, and edit.
 8. Reality Checker reviews factual claims; human creator watches the full cut and approves publication.
 9. Video Optimization Specialist suggests titles and thumbnails without changing the editorial promise.
 
-See [agencyHQ](https://github.com/TheTacoBytes/agencyHQ) for orchestration and agent roster planning.
+See [agencyHQ](https://github.com/TheTacoBytes/agencyHQ) for orchestration and single-machine pilot routing. [ANIMATION.md](ANIMATION.md) describes the optional AI-assisted Blender character workflow and its human review gates.
 
 ## Decisions to make before production
 
