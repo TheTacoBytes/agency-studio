@@ -1,6 +1,6 @@
 # Agency Studio setup
 
-This repository is the **source of truth for the shows**: age-specific briefs, worker responsibilities, scripts, storyboards, character references, and approved small source files. It does not contain the SwarmClaw server, live credentials, model weights, or rendered episodes. See the [AgencyHQ machine-by-machine setup guide](https://github.com/TheTacoBytes/agencyHQ/blob/main/SETUP.md) for installation order, private connectivity, provider authentication, and acceptance tests.
+This repository is the **source of truth for the shows**: age-specific briefs, worker responsibilities, scripts, storyboards, character references, and approved small source files. It does not contain the SwarmClaw server, live credentials, model weights, or rendered episodes. **This repository is currently public**: keep unreleased scripts, original character art, child footage, and private production notes outside it until you decide whether to make it private. A future public version can contain approved, shareable material. See the [AgencyHQ machine-by-machine setup guide](https://github.com/TheTacoBytes/agencyHQ/blob/main/SETUP.md) for installation order, private connectivity, provider authentication, and acceptance tests.
 
 ## Where to clone
 
